@@ -10,8 +10,8 @@ In order to upgrade your project to use IMA.js 0.14.0, please follow these steps
 - Plugins can no longer use namespaces, please update your `bind.js` file if you were using namespace references to IMA plugins.
 - Import the `RouteNames` constants from `ima/router/RouteNames` in your `router.js` configuration file.
 - Components may now declare the `defaultProps` and `propTypes` static properties as getters.
-- The $ROUTER_CONSTANTS alias no longer exists (import the `ima/router/RouteNames` file).
-- The $HTTP_STATUS_CODE alias no longer exists (import the `ima/http/StatusCode` file).
+- The `$ROUTER_CONSTANTS` alias no longer exists (import the `ima/router/RouteNames` file).
+- The `$HTTP_STATUS_CODE` alias no longer exists (import the `ima/http/StatusCode` file).
 - Removed the `$Promise`, `$CacheEntry`, `$PageRendererViewAdapter`, `$Route` (switched to imports internally).
 - The loose mode of the [ES2015 babel preset](http://babeljs.io/docs/plugins/preset-es2015/) is no longer enabled.
 - Upgrade to node.js 7 or newer (older version *might* work but are no longer supported).
