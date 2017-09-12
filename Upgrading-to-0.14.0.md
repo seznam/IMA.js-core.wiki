@@ -5,7 +5,6 @@ In order to upgrade your project to use IMA.js 0.14.0, please follow these steps
 - Remove references to the `ima.client.js` file in the `settings.js` file and the `bundle` section in the `build.js` file.
 - Add the `ima` package to the `common` group in the `vendors` section in the `build.js` file.
 - Update your `main.js` file, the `ima.onLoad` method [returns a promise instead of accepting a callack](https://github.com/seznam/IMA.js-examples/blob/master/hello/main.js#L17).
-- Import the `vendorLinker` and call the `vendorLinker.bindToNamespace(ima.getNamespace());` snipped in your [`main.js` file](https://github.com/seznam/IMA.js-examples/blob/master/hello/main.js#L12).
 - Update your `ima-server` installation according to the [Hello World example](https://github.com/seznam/IMA.js-examples/tree/master/hello).
 - Plugins can no longer use namespaces, please update your `bind.js` file if you were using namespace references to IMA plugins.
 - Import the `RouteNames` constants from `ima/router/RouteNames` in your `router.js` configuration file.
