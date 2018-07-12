@@ -62,6 +62,16 @@ polyfill: {
       dest: {
         client: './build/static/js/'
       }
+    },
+    ima: {
+      name: 'ima-polyfill.js',
+      src: [
+        './node_modules/ima/polyfill/imaLoader.js',
+        './node_modules/ima/polyfill/imaRunner.js'
+      ],
+      dest: {
+        client: './build/static/js/'
+      }
     }
   }
 
@@ -210,6 +220,15 @@ with
 ```
 <div id='scripts' dangerouslySetInnerHTML={{ __html: this.getAsyncScripts() }}/>
 ```
+
+***
+
+## SPA
+
+In app/assets/static/html/spa.html add ima-polyfill.
+
+- https://github.com/seznam/IMA.js-examples/blob/master/hello/assets/static/html/spa.html#L42
+- https://github.com/seznam/IMA.js-examples/blob/master/hello/assets/static/html/spa.html#L47
 
 ## Removed namespaces
 
