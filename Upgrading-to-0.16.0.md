@@ -90,7 +90,7 @@ If you were using an array of strings in `serveSPA.blacklist` option, you need t
 ```
 
 ## New Features
-For more information visit [wiki](https://github.com/seznam/IMA.js-skeleton/wiki/Page-Manager/b4b09ee54f891aed4590576f1cb81f41b7edc8fb#intervene-into-the-process).
+Most notable new feature is the introduction of `PageManagerHandlers` which adds the possibility to customize actions like saving and restoring scroll positions, setting browser adress url etc. For more information visit the [wiki page](https://github.com/seznam/IMA.js-skeleton/wiki/Page-Manager#intervene-into-the-process).
 
 ## Other
 * **IMA.js-helpers** - removed `throttle` and `debounce` functions. You can replace `throttle` with `throttle` method available in `UIComponentHelper` in [IMA.js-ui-atoms](https://github.com/seznam/IMA.js-ui-atoms/blob/master/src/Visibility.js#L91) package.
