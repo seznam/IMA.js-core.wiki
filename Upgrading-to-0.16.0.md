@@ -1,12 +1,12 @@
 Upgrading from version 15 should be pretty straightforward and your application should work with no to minimal changes required.
 
 ### Table of contents
-* [Dependencies & build](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0/_edit#dependencies--build)
-  * [New serializer in Jest](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0/_edit#dependencies--build)
-  * [Updating ``gulpFile.js``](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0/_edit#dependencies--build)
-  * [IMA.js-server (`environment.js`)](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0/_edit#dependencies--build)
-* [New Features](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0/_edit#dependencies--build)
-* [Other]()
+* [Dependencies & build](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#dependencies--build)
+  * [New serializer in Jest](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#new-serializer-in-jest)
+  * [Updating ``gulpFile.js``](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#updating-gulpfilejs)
+  * [IMA.js-server (`environment.js`)](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#imajs-server-environmentjs)
+* [New Features](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#new-features)
+* [Other](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#other)
 
 ## Dependencies & build
 Update dependencies in ``package.json``. Don't be alarmed, most of these are just a `PATCH` versions and some have moved from `dependencies` to `devDependencies`.
