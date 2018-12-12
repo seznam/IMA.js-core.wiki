@@ -78,6 +78,17 @@ Optionally, you can update `gulpFile.js` with a new path to our custom optional 
   );
 ```
 
+### Router
+We added new mandatory parameter `action` to `route()` method in Router of a type `{ type: string, event: Event|null, url: string|null }`, `type` attribute can take one of these values: `const { REDIRECT, CLICK, POP_STATE, ERROR } = ActionTypes`.
+```js
+/** ClientRouter.js */
+route(
+  path,
+  options = {},
+  { event = null, type = ActionTypes.REDIRECT, url = null } = {}
+)
+```
+
 ### IMA.js-server (`environment.js`)
 If you were using an array of strings in `serveSPA.blacklist` option, you need to change the syntax to use regular expressions instead, e.g.
 ```diff
