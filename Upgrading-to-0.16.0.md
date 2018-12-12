@@ -1,9 +1,17 @@
 Upgrading from version 15 should be pretty straightforward and your application should work with no to minimal changes required.
 
-## Updating dependencies & fixing build
+### Table of contents
+* [Dependencies & build](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0/_edit#dependencies--build)
+  * [New serializer in Jest](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0/_edit#dependencies--build)
+  * [Updating ``gulpFile.js``](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0/_edit#dependencies--build)
+  * [IMA.js-server (`environment.js`)](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0/_edit#dependencies--build)
+* [New Features](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0/_edit#dependencies--build)
+* [Other]()
+
+## Dependencies & build
 Update dependencies in ``package.json``. Don't be alarmed, most of these are just a `PATCH` versions and some have moved from `dependencies` to `devDependencies`.
 ```diff
-  "devDependencies": {
+   "devDependencies": {
 +    "babel-eslint": "10.0.1",
 +    "enzyme": "3.7.0",
 +    "enzyme-adapter-react-16": "1.7.0",
@@ -18,8 +26,8 @@ Update dependencies in ``package.json``. Don't be alarmed, most of these are jus
 +    "ima-gulp-tasks": "^0.16.0-alpha.5",
 +    "jest": "23.6.0",
 +    "prettier": "1.15.3"
-  },
-  "dependencies": {
+   },
+   "dependencies": {
 +    "body-parser": "1.18.3",
 +    "compression": "1.7.3",
 +    "express": "4.16.4",
@@ -34,10 +42,10 @@ Update dependencies in ``package.json``. Don't be alarmed, most of these are jus
 +    "react-dom": "16.6.3",
 -    "jest-serializer-enzyme": "1.0.0",
 -    "react-test-renderer": "16.2.0",
-  }
+   }
 ```
 
-### Updating Jest config
+### New serializer in Jest
 First add path to a new jest setup file which we called ``jest.setup.js`` into `setupFiles` array in ``jest.conf.json``. After that add new `snapshotSerializers` field with `["enzyme-to-json/serializer"]` value, which loads module, which converts Enzyme wrappers into format compatible with Jest snapshots.
 ```diff
   "setupFiles": [
@@ -70,5 +78,21 @@ Optionally, you can update `gulpFile.js` with a new path to our custom optional 
   );
 ```
 
-## Using new features
-For more information about new features and how to incorporate them into your application follow these links to the official documentation.
+### IMA.js-server (`environment.js`)
+If you were using an array of strings in `serveSPA.blacklist` option, you need to change the syntax to use regular expressions instead, e.g.
+```diff
+{
+     ...
+-    blackList: ['Googlebot', 'SeznamBot'],
++    blackList: new RegExp('Googlebot|SeznamBot', 'g'),
+     ...
+}
+```
+
+## New Features
+For more information visit [wiki](https://github.com/seznam/IMA.js-skeleton/wiki/Page-Manager/b4b09ee54f891aed4590576f1cb81f41b7edc8fb#intervene-into-the-process).
+
+## Other
+* **IMA.js-helpers** - removed `throttle` and `debounce` functions. You can replace `throttle` with `throttle` method available in `UIComponentHelper` in [IMA.js-ui-atoms](https://github.com/seznam/IMA.js-ui-atoms/blob/master/src/Visibility.js#L91) package.
+* Update to **React v16.6**, which along with other features introduced deprecation of `componentWillMount`, `componentWillReceiveProps` and `componentWillUpdate` lifecycle methods.
+* Upgrade to **Babel 7** and latest **ESLint v5**, which may result on some changes specific to your application.
