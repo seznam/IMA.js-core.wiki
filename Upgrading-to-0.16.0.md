@@ -4,6 +4,7 @@ Upgrading from version 15 should be pretty straightforward and your application 
 * [Dependencies & build](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#dependencies--build)
   * [New serializer in Jest](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#new-serializer-in-jest)
   * [Updating ``gulpFile.js``](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#updating-gulpfilejs)
+  * [Router](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#router)
   * [IMA.js-server (`environment.js`)](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#imajs-server-environmentjs)
 * [New Features](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#new-features)
 * [Other](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#other)
@@ -81,7 +82,7 @@ Optionally, you can update `gulpFile.js` with a new path to our custom optional 
 ### Router
 We added new mandatory parameter `action` to `route()` method in Router of a type `{ type: string, event: Event|null, url: string|null }`, `type` attribute can take one of these values: `const { REDIRECT, CLICK, POP_STATE, ERROR } = ActionTypes`.
 ```js
-/** ClientRouter.js */
+/* ClientRouter.js */
 route(
   path,
   options = {},
