@@ -1,3 +1,5 @@
+Upgrading from version 15 should be pretty straightforward and your application should work with no to minimal changes required.
+
 ## Updating dependencies & fixing build
 Update dependencies in ``package.json``. Don't be alarmed, most of these are just a `PATCH` versions and some have moved from `dependencies` to `devDependencies`.
 ```diff
