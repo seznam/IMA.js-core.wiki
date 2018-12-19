@@ -3,7 +3,6 @@ Upgrading from version 15 should be pretty straightforward and your application 
 ### Table of contents
 * [Dependencies & build](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#dependencies--build)
   * [New serializer in Jest](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#new-serializer-in-jest)
-  * [Updating ``gulpFile.js``](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#updating-gulpfilejs)
   * [Router](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#router)
   * [IMA.js-server (`environment.js`)](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#imajs-server-environmentjs)
 * [New Features](https://github.com/seznam/IMA.js-core/wiki/Upgrading-to-0.16.0#new-features)
@@ -23,10 +22,8 @@ Update dependencies in ``package.json``. Don't be alarmed, most of these are jus
 +    "eslint-plugin-jest": "22.1.2",
 +    "eslint-plugin-prettier": "3.0.0",
 +    "eslint-plugin-react": "7.11.1",
-+    "ima-examples": "^0.16.0-alpha.1",
 +    "ima-gulp-tasks": "^0.16.0-alpha.5",
-+    "jest": "23.6.0",
-+    "prettier": "1.15.3"
++    "jest": "23.6.0"
    },
    "dependencies": {
 +    "body-parser": "1.18.3",
@@ -63,20 +60,6 @@ const enzyme = require('enzyme');
 const Adapter = require('enzyme-adapter-react-16');
 
 enzyme.configure({ adapter: new Adapter() });
-```
-
-### Updating ``gulpFile.js``
-Optionally, you can update `gulpFile.js` with a new path to our custom optional gulp tasks folder.
-```diff
-  module.exports = require('ima-gulp-task-loader')(
-    ['./node_modules/ima-gulp-tasks/tasks', './app/gulp/tasks'],
-    [
-      './node_modules/ima-gulp-tasks/tasks',
-      './node_modules/ima-examples/tasks',
-+     './app/gulp/tasks'
-    ],
-    gulpConfig
-  );
 ```
 
 ### Router
