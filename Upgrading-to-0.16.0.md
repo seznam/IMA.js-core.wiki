@@ -25,44 +25,43 @@ Upgrading from version 15 should be pretty straightforward and your application 
 - ~~**react-test-renderer**~~ *(removed)*
 
 ### Migration guide
-- Use of **regular expressions** in `serveSPA.blacklist`. If you've been using array of strings, you need to change the syntax to use regular expressions instead:
-
-	```diff
-	{
-		...
-	-    blackList: ['Googlebot', 'SeznamBot'],
-	+    blackList: new RegExp('Googlebot|SeznamBot', 'g'),
-		...
-	}
-	```
+- Use of **regular expressions** in `serveSPA.blacklist`. If you've been using array of strings, you need to change the syntax to use regular expressions instead: 
+```diff
+/* app/environment.js */
+{
+    ...
+-   blackList: ['Googlebot', 'SeznamBot'],
++   blackList: new RegExp('Googlebot|SeznamBot', 'g'),
+    ...
+}
+```
 - Added new mandatory parameter `action` to `route()` method in **Router** of a type `{ type: string, event: Event|null, url: string|null }`, where `type` attribute can take one of these values: `const { REDIRECT, CLICK, POP_STATE, ERROR } = ActionTypes`.
-
-	```js
-	/* ima/Router/ClientRouter.js */
-	route(
-	    path,
-        options = {},
-        { event = null, type = ActionTypes.REDIRECT, url = null } = {}
-	)
-	```
+```js
+/* ima/Router/ClientRouter.js */
+route(
+    path,
+    options = {},
+    { event = null, type = ActionTypes.REDIRECT, url = null } = {}
+)
+```
 - **New serializer settings in Jest**, to configure it first add path to a newly created file ``jest.setup.js`` (located in the root directory) into `setupFiles` array in ``jest.conf.json``. After that add new `snapshotSerializers` field with `["enzyme-to-json/serializer"]` value, that handles module loading, which converts Enzyme wrappers into format compatible with Jest snapshots.
-	```diff
-	/* jest.conf.json */
-	"setupFiles": [
-	    "ima/test.js",
-	    "ima/polyfill/imaLoader.js",
-	    "ima/polyfill/imaRunner.js",
-	+   "<rootDir>/jest.setup.js"
-	],
-	+ snapshotSerializers": ["enzyme-to-json/serializer"]
-	```
-	```js
-	/* jest.setup.js */
-	const enzyme = require('enzyme');
-	const Adapter = require('enzyme-adapter-react-16');
+```diff
+/* jest.conf.json */
+"setupFiles": [
+    "ima/test.js",
+    "ima/polyfill/imaLoader.js",
+    "ima/polyfill/imaRunner.js",
++   "<rootDir>/jest.setup.js"
+],
++ snapshotSerializers": ["enzyme-to-json/serializer"]
+```
+```js
+/* jest.setup.js */
+const enzyme = require('enzyme');
+const Adapter = require('enzyme-adapter-react-16');
 
-	enzyme.configure({ adapter: new Adapter() });
-	```
+enzyme.configure({ adapter: new Adapter() });
+```
 
 ### Other changes
 - **IMA.js-helpers** - removed `throttle` and `debounce` functions. You can replace `throttle` with `throttle` method available in **UIComponentHelper** in [IMA.js-ui-atoms](https://github.com/seznam/IMA.js-ui-atoms/blob/master/src/Visibility.js#L91) package. [73843d0](https://github.com/seznam/IMA.js-helpers/commit/73843d03cd46e79b6d3bd2f03df71d74fe89466c)
@@ -71,4 +70,4 @@ Upgrading from version 15 should be pretty straightforward and your application 
 
 
 ### New Features
-- Most notable new feature is the introduction of **PageManagerHandlers** which adds the possibility to customize actions like saving and restoring scroll positions, setting browser adress url etc. For more information visit the [wiki page](https://github.com/seznam/IMA.js-skeleton/wiki/Page-Manager#intervene-into-the-process).
+- Most notable new feature is the introduction of **PageManagerHandlers** which adds the possibility to customize actions like saving and restoring scroll positions, setting browser's address bar URL etc. For more information visit the [wiki page](https://github.com/seznam/IMA.js-skeleton/wiki/Page-Manager#intervene-into-the-process).
