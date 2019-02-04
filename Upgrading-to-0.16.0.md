@@ -44,6 +44,8 @@ route(
     { event = null, type = ActionTypes.REDIRECT, url = null } = {}
 )
 ```
+- Http options withCredentials is set to false by default. You must check your HTTP CORS requests and you must set withCredentials to true for sending Cookie header.
+ 
 - **New serializer settings in Jest**, to configure it first add path to a newly created file ``jest.setup.js`` (located in the root directory) into `setupFiles` array in ``jest.conf.json``. After that add new `snapshotSerializers` field with `["enzyme-to-json/serializer"]` value, that handles module loading, which converts Enzyme wrappers into format compatible with Jest snapshots.
 ```diff
 /* jest.conf.json */
