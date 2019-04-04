@@ -31,7 +31,7 @@ Upgrading from version 15 should be pretty straightforward and your application 
 {
     ...
 -   blackList: ['Googlebot', 'SeznamBot'],
-+   blackList: new RegExp('Googlebot|SeznamBot', 'g'),
++   blackList: userAgent => (new RegExp('Googlebot|SeznamBot', 'g')).test(userAgent),
     ...
 }
 ```
